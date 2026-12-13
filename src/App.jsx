@@ -146,7 +146,7 @@ function getScoreColor(score) {
  * Call Gemini API with exponential backoff
  */
 async function evaluateAudioWithGemini({ base64Audio, mimeType, mode, promptText }) {
-  const apiKey = ''; // Runtime environment injects API key automatically
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY; // Runtime environment injects API key automatically
   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
   const cleanMimeType = mimeType ? mimeType.split(';')[0] : 'audio/webm';
